@@ -1,0 +1,409 @@
+CONTEXTO
+
+La Biblioteca Digital de la Universidad de las Fuerzas Armadas ESPE requiere una API REST que permita consultar información básica sobre libros y calcular multas por retraso en su devolución.
+
+El desarrollo deberá incorporar buenas prácticas de calidad de software, automatización de pruebas y despliegue continuo, siguiendo el flujo profesional utilizado durante el laboratorio del parcial.
+
+ 
+
+TECNOLOGÍAS OBLIGATORIAS
+
+Node.js
+Express
+Jest
+ESLint
+Git
+GitHub
+GitHub Actions
+Vercel
+ 
+
+PARTE A – IMPLEMENTACIÓN DE LA API (1.5 puntos)
+
+Crear una API REST denominada:
+
+library-api-ApellidoNombre
+
+Ejemplo:
+
+library-api-CastilloLuis
+
+La aplicación deberá implementar los siguientes endpoints.
+
+ 
+
+Endpoint 1
+
+GET /
+
+Debe responder:
+
+{
+
+    "mensaje":"Biblioteca Digital ESPE",
+
+    "estudiante":"Luis Alberto Castillo Salinas",
+
+    "nrc":"XXXXXXXX",
+
+    "correo":"castillo.luis@espe.edu.ec"
+
+}
+
+ 
+
+Endpoint 2
+
+GET /book/:code
+
+Ejemplo:
+
+GET /book/CAS101
+
+Debe responder:
+
+{
+
+    "code":"CAS101",
+
+    "title":"Libro CAS101",
+
+    "available":true
+
+}
+
+Reglas
+
+code obligatorio.
+Debe cumplir el formato:
+AAA999
+
+Ejemplo válido:
+
+CAS101
+
+Si el formato es incorrecto deberá responder:
+
+HTTP 400
+
+ 
+
+Endpoint 3
+
+GET /fine?daysLate=5
+
+Debe calcular:
+
+0.50 dólares
+
+por cada día de retraso.
+
+Ejemplo:
+
+5 × 0.50 = 2.50
+
+Respuesta:
+
+{
+
+    "daysLate":5,
+
+    "fine":2.50
+
+}
+
+Si:
+
+daysLate<0
+
+Responder:
+
+HTTP 400
+
+ 
+
+Archivo obligatorio
+
+Crear:
+
+book.js
+
+Implementando como mínimo:
+
+calculateFine()
+
+ 
+
+isValidBookCode()
+
+Estas funciones deberán ser utilizadas tanto por la API como por las pruebas unitarias.
+
+PARTE B – PRUEBAS UNITARIAS (2 puntos)
+
+Implementar pruebas unitarias utilizando Jest.
+
+Como mínimo deberán implementarse los siguientes casos.
+
+calculateFine()
+
+cálculo correcto.
+cero días.
+número negativo.
+ 
+
+isValidBookCode()
+
+código válido.
+código inválido.
+código vacío.
+ 
+
+Requisitos
+
+Todas las pruebas deberán ejecutarse correctamente.
+Cobertura mínima:
+80%
+
+ 
+
+PARTE C – ANÁLISIS ESTÁTICO (1 punto)
+
+Configurar ESLint.
+
+La aplicación deberá finalizar sin errores.
+
+Ejecutar:
+
+npm run lint
+
+y evidenciar que el proyecto cumple con las reglas configuradas.
+
+ 
+
+PARTE D – INTEGRACIÓN CONTINUA (1.25 puntos)
+
+Implementar un workflow de GitHub Actions.
+
+El workflow deberá ejecutarse cuando exista:
+
+Push
+Pull Request
+El pipeline deberá realizar automáticamente:
+
+Instalación de dependencias.
+Ejecución de ESLint.
+Ejecución de pruebas unitarias.
+Generación del reporte de cobertura.
+El workflow deberá finalizar exitosamente para permitir el despliegue.
+
+ 
+
+PARTE E – DESPLIEGUE CONTINUO (1.25 puntos)
+
+Configurar el despliegue automático hacia Vercel.
+
+El despliegue únicamente deberá ejecutarse cuando:
+
+ESLint finalice correctamente.
+Todas las pruebas sean exitosas.
+ 
+
+PERSONALIZACIÓN OBLIGATORIA
+
+Para validar la autoría del trabajo, el estudiante deberá personalizar todos los siguientes elementos.
+
+Proyecto
+
+library-api-ApellidoNombre
+
+ 
+
+Repositorio
+
+library-api-apellidonombre
+
+ 
+
+Rama
+
+feature/library-apellidonombre
+
+ 
+
+Commit
+
+Ejemplo:
+
+feat: biblioteca digital Luis Castillo
+
+ 
+
+Proyecto en Vercel
+
+Ejemplo:
+
+library-api-castilloluis
+
+ 
+
+Endpoint principal
+
+Debe contener:
+
+nombre completo;
+NRC;
+correo institucional.
+ 
+
+Código del libro
+
+Debe contener el apellido del estudiante.
+
+Ejemplo:
+
+CAS101
+
+o
+
+LCA101
+
+ 
+
+EVIDENCIAS OBLIGATORIAS
+
+El estudiante deberá entregar un único archivo PDF denominado:
+
+ApellidoNombre_ExamenFinal.pdf
+
+El informe deberá contener:
+
+ 
+
+Evidencia 1
+
+Captura de la estructura completa del proyecto.
+
+ 
+
+Evidencia 2
+
+Captura de:
+
+package.json
+
+mostrando scripts y dependencias.
+
+ 
+
+Evidencia 3
+
+Captura del archivo:
+
+book.js
+
+ 
+
+Evidencia 4
+
+Captura del archivo:
+
+book.test.js
+
+ 
+
+Evidencia 5
+
+Captura de:
+
+npm run lint
+
+sin errores.
+
+ 
+
+Evidencia 6
+
+Captura de:
+
+npm test
+
+ejecutándose correctamente.
+
+ 
+
+Evidencia 7
+
+Captura del porcentaje de cobertura obtenido.
+
+ 
+
+Evidencia 8
+
+Captura del archivo:
+
+.github/workflows/ci.yml
+
+ 
+
+Evidencia 9
+
+Captura del Pull Request mostrando la ejecución del workflow.
+
+ 
+
+Evidencia 10
+
+Pipeline fallido
+
+Provocar intencionalmente el fallo de una prueba unitaria.
+
+Realizar un Push y demostrar mediante GitHub Actions que:
+
+el workflow falla;
+el despliegue no se ejecuta.
+ 
+
+Evidencia 11
+
+Corregir la prueba.
+
+Realizar un nuevo Push.
+
+Demostrar que:
+
+la Integración Continua finaliza correctamente;
+el Despliegue Continuo se ejecuta automáticamente.
+ 
+
+Evidencia 12
+
+Captura de la aplicación desplegada en Vercel mostrando:
+
+Endpoint:
+/
+
+Endpoint:
+/book/...
+
+Endpoint:
+/fine?daysLate=...
+
+ 
+
+IMPORTANTE
+
+En todas las evidencias deberá visualizarse claramente el nombre del estudiante.
+
+El nombre podrá observarse en cualquiera de los siguientes elementos:
+
+nombre del proyecto;
+nombre del repositorio;
+nombre de la rama;
+mensaje del commit;
+nombre del proyecto en Vercel;
+respuesta del endpoint principal;
+correo institucional;
+código del libro utilizado;
+URL del repositorio GitHub;
+URL pública de Vercel.
+No se aceptarán evidencias con datos genéricos o sin identificación del estudiante.
